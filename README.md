@@ -10,11 +10,11 @@ Buyers don't need to sign in and can't change anything. They browse, filter by t
 ## Adding and editing items
 
 1. Open the admin page on your phone or computer.
-2. The first time on each device, paste a GitHub key. The page explains how to make one: a fine-grained token with access to this repository only and **Contents: Read and write**.
+2. Sign in with your password. The very first time, the page walks you through a one-time setup: make a GitHub key (fine-grained token, this repository only, **Contents: Read and write**) and choose a password. The key is stored encrypted with that password in `data/admin-lock.json`. Change the password under **Settings**.
 3. Tap **Add an item**, add photos (they're shrunk automatically), fill in the details and save.
 4. The shop updates about a minute later.
 
-Use **Mark sold** when something sells. It stays in the shop marked as sold and is hidden unless buyers choose "show sold items". Use **Delete** to remove it completely.
+Use **Mark sold** when something sells. It stays in the shop with a red "SOLD OUT" stamp, moved to the end of the list, and the WhatsApp button is removed from it. Use **Delete** to remove it completely.
 
 Set the shop name and your WhatsApp number under **Settings** in the admin page.
 

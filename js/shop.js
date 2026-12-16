@@ -4,7 +4,7 @@
     he: {
       pickupFrom: "איסוף מ:", pickupPlaces: "תל מונד או טלביה, ירושלים",
       search: "חיפוש...", filters: "סינון", sortNew: "חדש ביותר", sortPriceAsc: "מחיר: מהזול", sortPriceDesc: "מחיר: מהיקר",
-      price: "מחיר", min: "מ-", max: "עד", showSold: "הצג גם פריטים שנמכרו", clear: "נקה הכל",
+      price: "מחיר", min: "מ-", max: "עד", hideSold: "הסתר פריטים שנמכרו", clear: "נקה הכל",
       show: n => n === 1 ? "הצג פריט אחד" : `הצג ${n} פריטים`, count: n => n === 1 ? "פריט אחד" : `${n} פריטים`,
       empty: "לא נמצאו פריטים. נסו לשנות את הסינון.", noItems: "עוד אין פריטים — בקרוב!",
       category: "סוג", size: "מידה", condition: "מצב", style: "סגנון", length: "אורך", season: "עונה", store: "חנות", pickup: "איסוף",
@@ -15,11 +15,11 @@
     en: {
       pickupFrom: "Pickup from:", pickupPlaces: "Tel Mond or Talbiya, Jerusalem",
       search: "Search...", filters: "Filters", sortNew: "Newest", sortPriceAsc: "Price: low to high", sortPriceDesc: "Price: high to low",
-      price: "Price", min: "Min", max: "Max", showSold: "Show sold items too", clear: "Clear all",
+      price: "Price", min: "Min", max: "Max", hideSold: "Hide sold items", clear: "Clear all",
       show: n => n === 1 ? "Show 1 item" : `Show ${n} items`, count: n => n === 1 ? "1 item" : `${n} items`,
       empty: "No items match. Try changing the filters.", noItems: "No items yet — coming soon!",
       category: "Type", size: "Size", condition: "Condition", style: "Style", length: "Length", season: "Season", store: "Store", pickup: "Pickup",
-      sold: "SOLD", wa: "Message on WhatsApp", waMsg: (t, p, url) => `Hi! I'm interested in "${t}" (${p}) from your site: ${url}`,
+      sold: "SOLD OUT", wa: "Message on WhatsApp", waMsg: (t, p, url) => `Hi! I'm interested in "${t}" (${p}) from your site: ${url}`,
       copy: "Copy link to this item", copied: "Link copied ✓", footer: "Questions or want to reserve something? Message on WhatsApp 💬", noWa: "WhatsApp number not set yet",
       lang: "עברית"
     }
@@ -28,7 +28,7 @@
   const FILTER_KEYS = ["category", "size", "condition", "style", "length", "season", "pickup"];
   let lang = localStorage.getItem("shopLang") || "he";
   let items = [], settings = {};
-  const state = { q: "", sort: "new", min: "", max: "", sold: false, sel: {} };
+  const state = { q: "", sort: "new", min: "", max: "", hideSold: false, sel: {} };
   FILTER_KEYS.forEach(k => state.sel[k] = new Set());
 
   const $ = s => document.querySelector(s);
@@ -68,8 +68,8 @@
 
   // ---------- filters ----------
   function valuesFor(key) {
-    // only offer options that actually appear in the (unsold) items
-    const pool = items.filter(it => state.sold || !it.sold);
+    // only offer options that actually appear in the items shown
+    const pool = items.filter(it => !(state.hideSold && it.sold));
     if (key === "size") {
       const sizes = [...new Set(pool.flatMap(it => asList(it.size).map(s => String(s).trim().toUpperCase())).filter(Boolean))];
       return sizes.sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b, undefined, { numeric: true })).map(v => [v, v]);
@@ -99,7 +99,7 @@
     });
   }
   function matches(it) {
-    if (!state.sold && it.sold) return false;
+    if (state.hideSold && it.sold) return false;
     for (const key of FILTER_KEYS) {
       const sel = state.sel[key]; if (!sel.size) continue;
       const vals = key === "size" ? asList(it.size).map(s => String(s).trim().toUpperCase()) : asList(it[key]);
@@ -115,15 +115,19 @@
     return true;
   }
   function activeFilterCount() {
-    return FILTER_KEYS.reduce((n, k) => n + state.sel[k].size, 0) + (state.min !== "" ? 1 : 0) + (state.max !== "" ? 1 : 0) + (state.sold ? 1 : 0);
+    return FILTER_KEYS.reduce((n, k) => n + state.sel[k].size, 0) + (state.min !== "" ? 1 : 0) + (state.max !== "" ? 1 : 0) + (state.hideSold ? 1 : 0);
   }
+
+  const soldStamp = big => `<div class="sold-overlay${big ? " big" : ""}"><span>${esc(t("sold"))}</span></div>`;
 
   // ---------- render grid ----------
   function render() {
     let list = items.filter(matches);
-    if (state.sort === "priceAsc") list.sort((a, b) => a.price - b.price);
-    else if (state.sort === "priceDesc") list.sort((a, b) => b.price - a.price);
-    else list.sort((a, b) => (a.sold - b.sold) || String(b.created || "").localeCompare(String(a.created || "")));
+    // items still for sale always come first; sold ones stay visible at the end
+    const by = state.sort === "priceAsc" ? (a, b) => a.price - b.price
+      : state.sort === "priceDesc" ? (a, b) => b.price - a.price
+      : (a, b) => String(b.created || "").localeCompare(String(a.created || ""));
+    list.sort((a, b) => (!!a.sold - !!b.sold) || by(a, b));
 
     const n = activeFilterCount();
     $("#filterCount").hidden = !n; $("#filterCount").textContent = n;
@@ -141,7 +145,7 @@
         : it.condition ? `<span class="tag">${esc(label("condition", it.condition))}</span>` : "";
       const sz = asList(it.size).join(" / ");
       const meta = [sz && `${esc(t("size"))} <bdi>${esc(sz)}</bdi>`, it.store && `<bdi>${esc(it.store)}</bdi>`].filter(Boolean).join(" · ");
-      card.innerHTML = `<div class="ph">${img}${tag}${it.sold ? `<div class="sold-overlay"><span>${esc(t("sold"))}</span></div>` : ""}</div>
+      card.innerHTML = `<div class="ph">${img}${tag}${it.sold ? soldStamp() : ""}</div>
         <div class="info"><p class="title">${esc(title(it))}</p><p class="meta">${meta}</p><div class="price">${money(it.price)}</div></div>`;
       card.onclick = () => openItem(it);
       grid.appendChild(card);
@@ -168,11 +172,11 @@
     const wa = num ? `<a class="btn wa" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 ${esc(t("wa"))}</a>`
       : `<p class="pickup-note">${esc(t("noWa"))}</p>`;
     $("#itemBody").innerHTML = `
-      ${photos.length ? `<div class="gallery">${photos.map(p => `<img src="${esc(p)}" alt="">`).join("")}</div>
+      ${photos.length ? `<div class="gallery-wrap"><div class="gallery">${photos.map(p => `<img src="${esc(p)}" alt="">`).join("")}</div>${it.sold ? soldStamp(true) : ""}</div>
         ${photos.length > 1 ? `<div class="dots">${photos.map((_, i) => `<span class="${i ? "" : "on"}"></span>`).join("")}</div>` : ""}` : ""}
       <div class="item-info">
         <h2>${esc(title(it))}</h2>
-        <div class="price">${money(it.price)} ${it.sold ? `<span class="tag" style="position:static;background:var(--ink);color:#fff">${esc(t("sold"))}</span>` : ""}</div>
+        <div class="price">${money(it.price)} ${it.sold ? `<span class="sold-pill">${esc(t("sold"))}</span>` : ""}</div>
         <dl class="details">${rows.map(([k, v]) => `<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         ${it.notes ? `<p class="notes" dir="auto">${esc(it.notes)}</p>` : ""}
         ${it.sold ? "" : wa}
@@ -207,15 +211,15 @@
   $("#sort").onchange = e => { state.sort = e.target.value; render(); };
   $("#priceMin").oninput = e => { state.min = e.target.value; render(); };
   $("#priceMax").oninput = e => { state.max = e.target.value; render(); };
-  $("#showSold").onchange = e => { state.sold = e.target.checked; buildFilterGroups(); render(); };
+  $("#hideSold").onchange = e => { state.hideSold = e.target.checked; buildFilterGroups(); render(); };
   const drawer = $("#filters");
   $("#filterBtn").onclick = () => { drawer.hidden = false; };
   $("#closeFilters").onclick = $("#applyFilters").onclick = () => { drawer.hidden = true; };
   drawer.addEventListener("click", e => { if (e.target === drawer) drawer.hidden = true; });
   $("#clearFilters").onclick = () => {
     FILTER_KEYS.forEach(k => state.sel[k].clear());
-    state.min = state.max = ""; state.sold = false;
-    $("#priceMin").value = $("#priceMax").value = ""; $("#showSold").checked = false;
+    state.min = state.max = ""; state.hideSold = false;
+    $("#priceMin").value = $("#priceMax").value = ""; $("#hideSold").checked = false;
     buildFilterGroups(); render();
   };
 
