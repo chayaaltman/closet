@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Closet</title>
+  <meta name="description" content="Barely-worn clothes for sale — message on WhatsApp">
+  <meta property="og:title" content="The Closet — clothes for sale">
+  <meta property="og:description" content="Barely-worn clothes, great prices. Pickup in Tel Mond or Talbiya, Jerusalem.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👗</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <button id="langBtn" class="lang-btn" type="button">English</button>
+    <h1 id="shopName">The Closet</h1>
+    <p id="tagline" class="tagline"></p>
+    <p class="pickup-line">📍 <span data-t="pickupFrom"></span> <strong data-t="pickupPlaces"></strong></p>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" type="search" data-tp="search" autocomplete="off">
+    <button id="filterBtn" class="filter-btn" type="button">
+      <span data-t="filters"></span> <span id="filterCount" class="badge" hidden></span>
+    </button>
+    <select id="sort" aria-label="Sort">
+      <option value="new" data-t="sortNew"></option>
+      <option value="priceAsc" data-t="sortPriceAsc"></option>
+      <option value="priceDesc" data-t="sortPriceDesc"></option>
+    </select>
+  </div>
+
+  <aside id="filters" class="filters" hidden>
+    <div class="filters-inner">
+      <div class="filters-head">
+        <h2 data-t="filters"></h2>
+        <button id="closeFilters" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="filterGroups"></div>
+      <div class="filter-group">
+        <h3 data-t="price"></h3>
+        <div class="price-row">
+          <input id="priceMin" type="number" inputmode="numeric" min="0" data-tp="min">
+          <span>–</span>
+          <input id="priceMax" type="number" inputmode="numeric" min="0" data-tp="max">
+        </div>
+      </div>
+      <label class="check-row"><input id="showSold" type="checkbox"> <span data-t="showSold"></span></label>
+      <div class="filters-actions">
+        <button id="clearFilters" class="btn ghost" type="button" data-t="clear"></button>
+        <button id="applyFilters" class="btn" type="button"></button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <p id="resultCount" class="result-count"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <dialog id="itemDialog" class="item-dialog">
+    <button class="icon-btn close-dialog" type="button" aria-label="Close">✕</button>
+    <div id="itemBody"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p data-t="footer"></p>
+  </footer>
+
+  <script src="js/labels.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

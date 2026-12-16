@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Closet admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login" class="panel narrow" hidden>
+    <h1>Closet admin</h1>
+    <p>Only you can edit the shop. Paste your GitHub key once on each phone or computer you use; it stays saved on that device.</p>
+    <details class="howto">
+      <summary>How do I get a key?</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens → Generate new token</a> (sign in as you).</li>
+        <li>Name: <em>closet</em>. Expiration: pick 1 year (or "No expiration").</li>
+        <li>Repository access: <strong>Only select repositories</strong> → choose <strong id="repoName"></strong>.</li>
+        <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong>.</li>
+        <li>Generate, copy the key, and paste it below.</li>
+      </ol>
+    </details>
+    <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off">
+    <button id="loginBtn" class="btn">Sign in</button>
+    <p id="loginErr" class="err"></p>
+  </section>
+
+  <!-- Main -->
+  <section id="app" hidden>
+    <header class="admin-head">
+      <h1>My closet</h1>
+      <div class="head-actions">
+        <a class="btn ghost" href="./" target="_blank">View shop ↗</a>
+        <button id="shareBtn" class="btn ghost" type="button">Copy shop link</button>
+        <button id="settingsBtn" class="btn ghost" type="button">Settings</button>
+        <button id="logoutBtn" class="btn ghost" type="button">Sign out</button>
+      </div>
+    </header>
+    <div id="status" class="status" hidden></div>
+    <button id="addBtn" class="btn big" type="button">＋ Add an item</button>
+    <div id="list" class="admin-list"></div>
+  </section>
+
+  <!-- Item form -->
+  <dialog id="itemForm" class="form-dialog">
+    <form id="form" method="dialog">
+      <div class="form-head">
+        <h2 id="formTitle">New item</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+
+      <label class="field">Photos <small>(first photo is the cover — tap ★ to make one the cover)</small></label>
+      <div id="photoBox" class="photo-box"></div>
+      <label class="btn ghost file-btn">📷 Add photos<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+
+      <label class="field">Name (Hebrew) <input name="title" dir="rtl" required placeholder="שמלת מידי פרחונית"></label>
+      <label class="field">Name (English, optional) <input name="titleEn" dir="ltr" placeholder="Floral midi dress"></label>
+      <div class="two">
+        <label class="field">Price (₪) <input name="price" type="number" inputmode="numeric" min="0" required></label>
+        <label class="field">Size <input name="size" placeholder="M  or  38  or  S, M"></label>
+      </div>
+      <label class="field">Store <input name="store" list="storeList" placeholder="Zara, H&M, Castro..."></label>
+      <datalist id="storeList"></datalist>
+
+      <fieldset><legend>Condition</legend><div class="chips" data-group="condition" data-single></div></fieldset>
+      <fieldset><legend>Type</legend><div class="chips" data-group="category" data-single></div></fieldset>
+      <fieldset><legend>Style <small>(pick any)</small></legend><div class="chips" data-group="style"></div></fieldset>
+      <fieldset><legend>Length</legend><div class="chips" data-group="length" data-single></div></fieldset>
+      <fieldset><legend>Season <small>(pick any)</small></legend><div class="chips" data-group="season"></div></fieldset>
+      <fieldset><legend>Pickup from</legend><div class="chips" data-group="pickup"></div></fieldset>
+
+      <label class="field">Notes <textarea name="notes" dir="auto" rows="3" placeholder="Measurements, fabric, why you're selling..."></textarea></label>
+      <label class="check-row"><input name="sold" type="checkbox"> Sold</label>
+
+      <div class="form-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="settingsForm" class="form-dialog">
+    <form id="sform" method="dialog">
+      <div class="form-head"><h2>Shop settings</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+      <label class="field">Shop name <input name="shopName"></label>
+      <label class="field">Tagline (Hebrew) <input name="taglineHe"></label>
+      <label class="field">Tagline (English) <input name="tagline"></label>
+      <label class="field">WhatsApp number <input name="whatsapp" type="tel" placeholder="050-1234567"></label>
+      <div class="form-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/labels.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
