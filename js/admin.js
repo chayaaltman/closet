@@ -10,7 +10,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const asList = v => Array.isArray(v) ? v : (v ? [v] : []);
-  let token = localStorage.getItem("closetToken") || "";
+  let token = localStorage.getItem("closetToken") || sessionStorage.getItem("closetToken") || "";
   let items = [], settings = {};
 
   // ---------- GitHub helpers ----------
@@ -61,31 +61,108 @@
     if (kind === "ok") statusTimer = setTimeout(() => s.hidden = true, 8000);
   }
 
-  // ---------- login ----------
+  // ---------- password lock ----------
+  // The GitHub key is stored in the repo (data/admin-lock.json) only in encrypted form,
+  // locked with the owner's password (PBKDF2 + AES-GCM). Without the password it is useless.
+  const LOCK_PATH = "data/admin-lock.json", ITER = 600000;
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function keyFrom(pw, salt, iter) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function lockToken(tok, pw) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await keyFrom(pw, salt, ITER), new TextEncoder().encode(tok));
+    return { v: 1, iterations: ITER, salt: b64(salt), iv: b64(iv), data: b64(data) };
+  }
+  async function unlockToken(lock, pw) {
+    const k = await keyFrom(pw, unb64(lock.salt), lock.iterations);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(lock.iv) }, k, unb64(lock.data));
+    return new TextDecoder().decode(plain);
+  }
+  async function fetchLock() {
+    // GitHub's raw copy updates quicker than the published site, so try it first.
+    for (const url of [RAW + LOCK_PATH + "?v=" + Date.now(), LOCK_PATH + "?v=" + Date.now()]) {
+      try { const r = await fetch(url, { cache: "no-store" }); if (r.ok) return await r.json(); } catch {}
+    }
+    return null;
+  }
+  async function checkToken(tok) {
+    const r = await fetch(API, { headers: { Authorization: `Bearer ${tok}`, Accept: "application/vnd.github+json" }, cache: "no-store" });
+    if (r.status === 401) throw new Error("That GitHub key didn't work. Check you copied all of it.");
+    if (!r.ok) throw new Error("That key can't see the closet repo. Make sure you picked " + `${OWNER}/${REPO}` + " under Repository access.");
+    const repo = await r.json();
+    if (!repo.permissions || !repo.permissions.push) throw new Error("That key can't edit the shop. Set Contents to “Read and write”.");
+  }
+  const show = id => ["login", "setup", "app"].forEach(s => $("#" + s).hidden = s !== id);
+  let lock = null;
+
+  // ---------- sign in ----------
   $("#repoName").textContent = `${OWNER}/${REPO}`;
   async function start() {
-    if (!token) { $("#login").hidden = false; $("#app").hidden = true; return; }
+    if (!token) {
+      lock = await fetchLock();
+      show(lock ? "login" : "setup");
+      $("#backToLogin").hidden = !lock;
+      setTimeout(() => (lock ? $("#pwInput") : $("#tokenInput")).focus(), 50);
+      return;
+    }
     try {
       [items, settings] = await Promise.all([readJson("data/items.json", []), readJson("data/settings.json", {})]);
-      const repo = await gh("");
-      if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error("This key can't edit the shop (needs Contents: Read and write)."), { status: 403 });
-      $("#login").hidden = true; $("#app").hidden = false;
+      show("app");
       renderList();
     } catch (e) {
       if (e.status === 401 || e.status === 403 || e.status === 404) {
-        localStorage.removeItem("closetToken"); token = "";
-        $("#login").hidden = false; $("#app").hidden = true;
-        $("#loginErr").textContent = e.status === 401 ? "That key didn't work. Check you copied all of it." : e.message;
-      } else { $("#app").hidden = false; status("Couldn't load: " + e.message, "bad"); }
+        localStorage.removeItem("closetToken"); sessionStorage.removeItem("closetToken"); token = "";
+        await start();
+        $("#loginErr").textContent = "Your saved GitHub key stopped working (maybe it expired). Tap “Forgot password? Set up again” and make a new key.";
+      } else { show("app"); status("Couldn't load: " + e.message, "bad"); }
     }
   }
-  $("#loginBtn").onclick = () => {
-    token = $("#tokenInput").value.trim();
-    if (!token) return;
-    localStorage.setItem("closetToken", token); $("#tokenInput").value = ""; $("#loginErr").textContent = "";
-    start();
+  function keep(tok) {
+    token = tok;
+    if ($("#remember").checked) localStorage.setItem("closetToken", tok); else sessionStorage.setItem("closetToken", tok);
+  }
+  async function doLogin() {
+    const pw = $("#pwInput").value;
+    if (!pw) return;
+    const btn = $("#loginBtn"); btn.disabled = true; btn.textContent = "Checking…"; $("#loginErr").textContent = "";
+    try {
+      const tok = await unlockToken(lock, pw);
+      $("#pwInput").value = ""; keep(tok); await start();
+    } catch { $("#loginErr").textContent = "Wrong password. Try again."; }
+    btn.disabled = false; btn.textContent = "Sign in";
+  }
+  $("#loginBtn").onclick = doLogin;
+  $("#pwInput").onkeydown = e => { if (e.key === "Enter") doLogin(); };
+  $("#resetLink").onclick = e => { e.preventDefault(); show("setup"); $("#backToLogin").hidden = false; };
+  $("#backToLogin").onclick = e => { e.preventDefault(); show("login"); };
+
+  $("#setupBtn").onclick = async () => {
+    const tok = $("#tokenInput").value.trim(), pw = $("#newPw").value, pw2 = $("#newPw2").value, err = $("#setupErr");
+    err.textContent = "";
+    if (!tok) return err.textContent = "Paste the GitHub key first.";
+    if (pw.length < 10) return err.textContent = "Choose a password with at least 10 characters.";
+    if (pw !== pw2) return err.textContent = "The two passwords don't match.";
+    const btn = $("#setupBtn"); btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      await checkToken(tok);
+      token = tok;
+      const newLock = await lockToken(tok, pw);
+      await commit("Set admin password", [{ path: LOCK_PATH, b64: textToB64(JSON.stringify(newLock, null, 2) + "\n") }]);
+      lock = newLock;
+      ["tokenInput", "newPw", "newPw2"].forEach(id => $("#" + id).value = "");
+      localStorage.setItem("closetToken", tok);
+      await start();
+      status("Password saved ✓  From now on just sign in with your password.", "ok");
+    } catch (e) { token = ""; err.textContent = e.message; }
+    btn.disabled = false; btn.textContent = "Save and sign in";
   };
-  $("#logoutBtn").onclick = () => { if (confirm("Sign out on this device?")) { localStorage.removeItem("closetToken"); token = ""; start(); } };
+  $("#logoutBtn").onclick = () => {
+    if (!confirm("Sign out on this device?")) return;
+    localStorage.removeItem("closetToken"); sessionStorage.removeItem("closetToken"); token = ""; start();
+  };
   $("#shareBtn").onclick = async () => {
     try { await navigator.clipboard.writeText(SHOP_URL); status("Shop link copied: " + SHOP_URL, "ok"); } catch { prompt("Shop link:", SHOP_URL); }
   };
@@ -263,11 +340,16 @@
     e.preventDefault();
     const next = { ...settings };
     ["shopName", "taglineHe", "tagline", "whatsapp"].forEach(k => next[k] = sform.elements[k].value.trim());
+    const pw = sform.elements.newPassword.value;
+    if (pw && pw.length < 10) return alert("The new password needs at least 10 characters.");
     sdlg.close();
     status("Saving settings…");
     try {
-      await commit("Update shop settings", [{ path: "data/settings.json", b64: textToB64(JSON.stringify(next, null, 2) + "\n") }]);
-      settings = next; status("Settings saved ✓  The shop updates in about a minute.", "ok");
+      const files = [{ path: "data/settings.json", b64: textToB64(JSON.stringify(next, null, 2) + "\n") }];
+      if (pw) files.push({ path: LOCK_PATH, b64: textToB64(JSON.stringify(await lockToken(token, pw), null, 2) + "\n") });
+      await commit(pw ? "Update shop settings and admin password" : "Update shop settings", files);
+      sform.elements.newPassword.value = "";
+      settings = next; status((pw ? "Settings and new password saved ✓" : "Settings saved ✓") + "  The shop updates in about a minute.", "ok");
     } catch (err) { status("Didn't save: " + err.message, "bad"); }
   };
 

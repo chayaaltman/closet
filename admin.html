@@ -11,22 +11,36 @@
 </head>
 <body>
   <!-- Login -->
+  <!-- Everyday sign-in: just the password -->
   <section id="login" class="panel narrow" hidden>
     <h1>Closet admin</h1>
-    <p>Only you can edit the shop. Paste your GitHub key once on each phone or computer you use; it stays saved on that device.</p>
-    <details class="howto">
-      <summary>How do I get a key?</summary>
-      <ol>
-        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens → Generate new token</a> (sign in as you).</li>
-        <li>Name: <em>closet</em>. Expiration: pick 1 year (or "No expiration").</li>
-        <li>Repository access: <strong>Only select repositories</strong> → choose <strong id="repoName"></strong>.</li>
-        <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong>.</li>
-        <li>Generate, copy the key, and paste it below.</li>
-      </ol>
-    </details>
-    <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off">
-    <button id="loginBtn" class="btn">Sign in</button>
+    <p>Enter your password to edit the shop.</p>
+    <input id="pwInput" class="text-in" type="password" placeholder="Password" autocomplete="current-password">
+    <label class="check-row"><input id="remember" type="checkbox" checked> Keep me signed in on this device</label>
+    <button id="loginBtn" class="btn wide">Sign in</button>
     <p id="loginErr" class="err"></p>
+    <p class="small-link"><a href="#" id="resetLink">Forgot password? Set up again</a></p>
+  </section>
+
+  <!-- One-time setup -->
+  <section id="setup" class="panel narrow" hidden>
+    <h1>Set up your admin password</h1>
+    <p>You only do this once. After this you sign in with just your password, on any phone or computer.</p>
+    <p><strong>Step 1 — get a GitHub key</strong> (this is what lets the page save to your shop):</p>
+    <ol class="howto-list">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a> (signed in as you).</li>
+      <li>Name: <em>closet</em>. Expiration: <strong>No expiration</strong> (or 1 year).</li>
+      <li>Repository access: <strong>Only select repositories</strong> → <strong id="repoName"></strong>.</li>
+      <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong>.</li>
+      <li>Tap <strong>Generate token</strong> and copy it.</li>
+    </ol>
+    <input id="tokenInput" class="text-in" type="password" placeholder="Paste the key (github_pat_...)" autocomplete="off">
+    <p><strong>Step 2 — choose your password</strong> (at least 10 characters):</p>
+    <input id="newPw" class="text-in" type="password" placeholder="New password" autocomplete="new-password">
+    <input id="newPw2" class="text-in" type="password" placeholder="Type it again" autocomplete="new-password">
+    <button id="setupBtn" class="btn wide">Save and sign in</button>
+    <p id="setupErr" class="err"></p>
+    <p class="small-link" id="backToLogin" hidden><a href="#">Back to sign in</a></p>
   </section>
 
   <!-- Main -->
@@ -91,6 +105,7 @@
       <label class="field">Tagline (Hebrew) <input name="taglineHe"></label>
       <label class="field">Tagline (English) <input name="tagline"></label>
       <label class="field">WhatsApp number <input name="whatsapp" type="tel" placeholder="050-1234567"></label>
+      <label class="field">Change admin password <small>(leave empty to keep it)</small> <input name="newPassword" type="password" autocomplete="new-password" placeholder="New password, 10+ characters"></label>
       <div class="form-actions">
         <button type="button" class="btn ghost" data-close>Cancel</button>
         <button type="submit" class="btn">Save</button>
