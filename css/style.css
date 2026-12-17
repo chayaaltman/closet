@@ -1,15 +1,20 @@
 /* The Closet — fitting-room grey, white studio squares, kraft hang tags.
    One bold element: the hang tag. Everything else stays quiet. */
 :root {
-  --room: #ECEDEF;     /* page: cool fitting-room grey */
-  --studio: #FFFFFF;   /* photo field: white studio backdrop */
-  --ink: #1E2233;      /* text: deep ink navy */
-  --ink-2: #5C6173;    /* secondary text */
-  --rule: #D5D7DD;     /* hairlines, input borders */
-  --kraft: #CFAE7E;    /* hang tags */
-  --kraft-ink: #3A2A14;
-  --stamp: #D0201B;    /* SOLD stamp only */
-  --wa: #1C9A50;       /* WhatsApp action only */
+  /* palette: Dried Sage, Dusty Rose, Faded Rust, Warm Oak, Bone */
+  --room: #E5DFD6;     /* Bone: page */
+  --studio: #FFFFFF;   /* white studio backdrop for photos */
+  --ink: #3B3129;      /* deep warm brown, from Warm Oak: text */
+  --ink-2: #6B5E52;    /* secondary text */
+  --rule: #CFC5B8;     /* hairlines, input borders */
+  --sage: #7A816C;     /* Dried Sage: accents */
+  --sage-deep: #5E6553;/* Dried Sage, deepened: buttons and selected chips (white text) */
+  --rose: #D1A9A5;     /* Dusty Rose: "new with tag", highlights */
+  --rose-soft: #EFDCD9;
+  --kraft: #A58B71;    /* Warm Oak: hang tags */
+  --kraft-ink: #2E2318;
+  --stamp: #9C4F49;    /* Faded Rust, deepened: SOLD stamp */
+  --wa: #5E6553;       /* WhatsApp button in deep sage */
   --display: "Karantina", "IBM Plex Sans Hebrew", system-ui, sans-serif;
   --text: "IBM Plex Sans Hebrew", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   font-family: var(--text);
@@ -19,7 +24,7 @@ html, body { margin: 0; }
 body { background: var(--room); color: var(--ink); line-height: 1.5; font-size: 16px; -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
 img { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--sage-deep); outline-offset: 2px; }
 
 /* ---------- masthead ---------- */
 .masthead { max-width: 1100px; margin: 0 auto; padding: 22px 16px 6px; }
@@ -31,19 +36,19 @@ img { display: block; max-width: 100%; }
 .lang-btn { flex: none; margin-top: 6px; background: none; border: 1px solid var(--rule); border-radius: 99px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
 
 /* ---------- controls ---------- */
-.controls { position: sticky; top: 0; z-index: 5; background: rgba(236, 237, 239, .96); backdrop-filter: blur(6px); }
+.controls { position: sticky; top: 0; z-index: 5; background: rgba(229, 223, 214, .96); backdrop-filter: blur(6px); }
 .quick-types { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 12px 16px 0; scrollbar-width: none; }
 .quick-types::-webkit-scrollbar { display: none; }
 .quick-types button { flex: none; border: 0; background: none; padding: 6px 2px 8px; margin-inline-end: 12px; font-size: 16px; font-weight: 500; color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; }
-.quick-types button.on { color: var(--ink); border-bottom-color: var(--ink); }
+.quick-types button.on { color: var(--ink); border-bottom-color: var(--sage); }
 .toolbar { max-width: 1100px; margin: 0 auto; display: flex; gap: 8px; padding: 10px 16px 12px; border-bottom: 1px solid var(--rule); }
 .toolbar input[type=search] { flex: 1; min-width: 0; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--studio); }
 .toolbar select, .filter-btn { padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--studio); cursor: pointer; }
 .filter-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.badge { background: var(--ink); color: #fff; border-radius: 99px; font-size: 12px; padding: 0 7px; min-width: 20px; text-align: center; }
+.badge { background: var(--stamp); color: #fff; border-radius: 99px; font-size: 12px; padding: 0 7px; min-width: 20px; text-align: center; }
 
 /* ---------- filter drawer ---------- */
-.filters { position: fixed; inset: 0; z-index: 20; background: rgba(30, 34, 51, .4); display: flex; justify-content: flex-start; }
+.filters { position: fixed; inset: 0; z-index: 20; background: rgba(59, 49, 41, .4); display: flex; justify-content: flex-start; }
 .filters[hidden] { display: none; }
 .filters-inner { background: var(--room); width: min(380px, 92vw); height: 100%; overflow-y: auto; padding: 18px 18px 96px; }
 .filters-head { display: flex; justify-content: space-between; align-items: center; }
@@ -52,7 +57,7 @@ img { display: block; max-width: 100%; }
 .filter-group h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; }
 .chip { border: 1px solid var(--rule); background: var(--studio); border-radius: 99px; padding: 6px 13px; font-size: 15px; cursor: pointer; }
-.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip.on { background: var(--sage-deep); color: #fff; border-color: var(--sage-deep); }
 .price-row { display: flex; align-items: center; gap: 8px; }
 .price-row input { width: 100%; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--studio); }
 .check-row { display: flex; align-items: center; gap: 8px; margin-top: 18px; cursor: pointer; }
@@ -60,7 +65,7 @@ img { display: block; max-width: 100%; }
 .filters-actions .btn { flex: 1; }
 
 /* ---------- buttons ---------- */
-.btn { border: 0; background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn { border: 0; background: var(--sage-deep); color: #fff; padding: 11px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
 .btn.wa { background: var(--wa); width: 100%; font-size: 17px; padding: 14px; }
 .icon-btn { background: none; border: 0; font-size: 20px; cursor: pointer; padding: 6px 10px; line-height: 1; }
@@ -96,7 +101,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 6px 16px 30px; }
 
 /* condition note on the photo */
 .cond { position: absolute; bottom: 8px; inset-inline-start: 8px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.92); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 7px; }
-.cond.new { border-color: var(--ink); }
+.cond.new { background: var(--rose-soft); border-color: var(--rose); }
 
 /* ---------- SOLD stamp ---------- */
 .sold-overlay { position: absolute; inset: 0; background: rgba(255,255,255,.5); display: grid; place-items: center; pointer-events: none; }
@@ -107,7 +112,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 6px 16px 30px; }
 
 /* ---------- item dialog ---------- */
 .item-dialog { border: 0; border-radius: 12px; padding: 0; width: min(560px, 96vw); max-height: 94vh; background: var(--room); color: var(--ink); overflow: auto; }
-.item-dialog::backdrop { background: rgba(30, 34, 51, .55); }
+.item-dialog::backdrop { background: rgba(59, 49, 41, .55); }
 .close-dialog { position: absolute; top: 8px; inset-inline-end: 8px; z-index: 3; background: rgba(255,255,255,.95); border-radius: 99px; }
 .gallery-wrap { position: relative; background: var(--studio); }
 .gallery, .dots { direction: ltr; }
@@ -116,7 +121,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 6px 16px 30px; }
 .gallery img { flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; scroll-snap-align: center; padding: 4%; }
 .dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 0; }
 .dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
-.dots span.on { background: var(--ink); }
+.dots span.on { background: var(--sage-deep); }
 .item-info { padding: 14px 18px 0; }
 .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
 .item-head h2 { margin: 4px 0 0; font-size: 22px; line-height: 1.25; }
@@ -148,5 +153,5 @@ main { max-width: 1100px; margin: 0 auto; padding: 6px 16px 30px; }
 }
 
 /* color swatches in filter chips */
-.swatch { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -2px; box-shadow: inset 0 0 0 1px rgba(30, 34, 51, .25); }
+.swatch { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -2px; box-shadow: inset 0 0 0 1px rgba(59, 49, 41, .25); }
 .chip.on .swatch { box-shadow: 0 0 0 1.5px #fff; }
