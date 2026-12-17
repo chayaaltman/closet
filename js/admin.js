@@ -361,7 +361,11 @@
       sold: f.sold.checked,
       created: editing?.created || new Date().toISOString()
     };
-    const saveBtn = $("#saveBtn"); saveBtn.disabled = true; saveBtn.textContent = "Saving…";
+    // two Save buttons (top and bottom): lock both while saving
+    const saveBtns = [...form.querySelectorAll('button[type=submit]')];
+    if (saveBtns.some(b => b.disabled)) return;
+    const setSaving = on => saveBtns.forEach(b => { b.disabled = on; b.textContent = on ? "Saving…" : "Save"; });
+    setSaving(true);
     const files = [], finalPhotos = [];
     try {
       for (const p of photos) {
@@ -370,7 +374,7 @@
         files.push({ path, b64: await blobToB64(p.blob) });
         finalPhotos.push(path);
       }
-    } catch (err) { status("Couldn't read a photo: " + err.message, "bad"); saveBtn.disabled = false; saveBtn.textContent = "Save"; return; }
+    } catch (err) { status("Couldn't read a photo: " + err.message, "bad"); setSaving(false); return; }
     data.photos = finalPhotos;
     const removed = (editing?.photos || []).filter(p => !finalPhotos.includes(p) && p.startsWith("images/"));
     const wasEditing = editing;
@@ -379,7 +383,7 @@
       if (wasEditing) items[items.indexOf(wasEditing)] = data; else items.push(data);
       await commit(`${wasEditing ? "Update" : "Add"}: ${data.title}`, [...files, itemsFile()], removed);
     });
-    saveBtn.disabled = false; saveBtn.textContent = "Save";
+    setSaving(false);
   };
 
   // ---------- settings ----------
