@@ -268,5 +268,47 @@
     "photos": [
       "images/mxre0q9z-v1cjp6.jpg"
     ]
+  },
+  {
+    "id": "mxre2vsc",
+    "title": "חצאית עם ניצנוץ",
+    "titleEn": "Skirt with shine",
+    "price": 50,
+    "size": [
+      "S"
+    ],
+    "store": "Loft",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "worn_few",
+    "category": "skirt",
+    "color": [
+      "black",
+      "white",
+      "gold"
+    ],
+    "style": [
+      "elegant",
+      "evening",
+      "work"
+    ],
+    "length": "knee",
+    "season": [
+      "all_year"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T10:01:03.085Z",
+    "photos": [
+      "images/mxre2vsc-fn37pf.jpg",
+      "images/mxre2vsc-qonv4z.jpg",
+      "images/mxre2vsc-p8okt3.jpg"
+    ]
   }
 ]
