@@ -53,6 +53,9 @@
   }
   const itemsFile = () => ({ path: "data/items.json", b64: textToB64(JSON.stringify(items, null, 2) + "\n") });
 
+  const READ_ONLY_MSG = "Your GitHub key can read the shop but isn't allowed to save. On GitHub open Settings → Developer settings → Fine-grained tokens → your key → Edit, set Repository permissions → Contents to “Read and write”, and tap Update. Then sign in again.";
+  const why = e => /not accessible by personal access token|^403|^404/.test(e.message) ? READ_ONLY_MSG : e.message + ". Try again.";
+
   // ---------- status ----------
   let statusTimer;
   function status(msg, kind = "") {
@@ -112,6 +115,13 @@
 
   // ---------- sign in ----------
   $("#repoName").textContent = `${OWNER}/${REPO}`;
+  // A harmless write (an unreferenced blob changes nothing in the shop) shows whether the key may save.
+  async function canSave() {
+    if (sessionStorage.getItem("closetCanSave") === token.slice(-8)) return;
+    try { await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: "check", encoding: "utf-8" }) }); }
+    catch (e) { if (e.status === 403 || e.status === 404) throw Object.assign(new Error(READ_ONLY_MSG), { readOnly: true }); throw e; }
+    sessionStorage.setItem("closetCanSave", token.slice(-8));
+  }
   async function start() {
     if (!token) {
       lock = await fetchLock();
@@ -122,9 +132,17 @@
     }
     try {
       [items, settings] = await Promise.all([readJson("data/items.json", []), readJson("data/settings.json", {})]);
+      await canSave();
       show("app");
       renderList();
     } catch (e) {
+      if (e.readOnly) {
+        localStorage.removeItem("closetToken"); sessionStorage.removeItem("closetToken"); token = "";
+        lock = await fetchLock();
+        show("setup"); $("#backToLogin").hidden = !lock;
+        $("#setupErr").textContent = READ_ONLY_MSG;
+        return;
+      }
       if (e.status === 401 || e.status === 403 || e.status === 404) {
         localStorage.removeItem("closetToken"); sessionStorage.removeItem("closetToken"); token = "";
         await start();
@@ -209,7 +227,7 @@
     status(label + "…");
     const backup = JSON.parse(JSON.stringify(items));
     try { await fn(); renderList(); status("Saved ✓  The shop updates in about a minute.", "ok"); return true; }
-    catch (e) { items = backup; renderList(); status("Didn't save: " + e.message + ". Try again.", "bad"); return false; }
+    catch (e) { items = backup; renderList(); status("Didn't save. " + why(e), "bad"); return false; }
   }
   function toggleSold(it) {
     return guarded(it.sold ? "Putting back on sale" : "Marking sold", async () => {
@@ -362,7 +380,7 @@
       await commit(pw ? "Update shop settings and admin password" : "Update shop settings", files);
       sform.elements.newPassword.value = "";
       settings = next; status((pw ? "Settings and new password saved ✓" : "Settings saved ✓") + "  The shop updates in about a minute.", "ok");
-    } catch (err) { status("Didn't save: " + err.message, "bad"); }
+    } catch (err) { status("Didn't save. " + why(err), "bad"); }
   };
 
   start();
