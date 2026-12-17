@@ -253,6 +253,7 @@
     Object.entries(O[group]).forEach(([k, l]) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.dataset.v = k; b.textContent = `${l.en} · ${l.he}`;
+      if (l.hex) { const dot = document.createElement("span"); dot.className = "swatch"; dot.style.background = l.hex; b.prepend(dot); }
       b.onclick = () => {
         if (single) box.querySelectorAll(".chip").forEach(c => c !== b && c.classList.remove("on"));
         b.classList.toggle("on");
@@ -325,7 +326,7 @@
     f.originalPrice.value = it?.originalPrice ?? ""; f.material.value = it?.material || "";
     f.measurements.value = it?.measurements || ""; f.flaws.value = it?.flaws || "";
     $("#photoWarn").hidden = true;
-    ["condition", "category", "style", "length", "season"].forEach(g => setChips(g, it?.[g]));
+    ["condition", "category", "color", "style", "length", "season"].forEach(g => setChips(g, it?.[g]));
     setChips("pickup", it ? it.pickup : ["tel_mond", "talbiya"]);
     photos = (it?.photos || []).map(path => ({ path }));
     renderPhotos();
@@ -351,6 +352,7 @@
       flaws: f.flaws.value.trim(),
       condition: getChips("condition")[0] || "",
       category: getChips("category")[0] || "",
+      color: getChips("color"),
       style: getChips("style"),
       length: getChips("length")[0] || "",
       season: getChips("season"),

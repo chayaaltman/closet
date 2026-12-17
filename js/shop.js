@@ -7,7 +7,7 @@
       price: "מחיר", min: "מ-", max: "עד", hideSold: "הסתר פריטים שנמכרו", clear: "נקה הכל", all: "הכל",
       show: n => n === 1 ? "הצג פריט אחד" : `הצג ${n} פריטים`, count: n => n === 1 ? "פריט אחד" : `${n} פריטים`,
       empty: "אין פריטים שמתאימים לסינון. נסו להסיר חלק מהבחירות.", noItems: "הארון עוד ריק. פריטים חדשים יעלו בקרוב.",
-      category: "סוג", size: "מידה", condition: "מצב", style: "סגנון", length: "אורך", season: "עונה", store: "חנות", pickup: "איסוף",
+      category: "סוג", color: "צבע", size: "מידה", condition: "מצב", style: "סגנון", length: "אורך", season: "עונה", store: "חנות", pickup: "איסוף",
       material: "בד", measurements: "מידות (שטוח)", flaws: "פגמים", noFlaws: "אין פגמים ידועים", notes: "עוד פרטים", was: "מחיר מקורי",
       sold: "נמכר", wa: "שאלה על הפריט בוואטסאפ", waMsg: (t, p, url) => `היי! אני מתעניינת ב"${t}" (${p}) שראיתי באתר: ${url}`,
       copy: "העתק קישור לפריט", copied: "הקישור הועתק", footer: "רוצה לשריין פריט או לשאול על מידה? שלחי הודעה בוואטסאפ מתוך הפריט.",
@@ -19,7 +19,7 @@
       price: "Price", min: "Min", max: "Max", hideSold: "Hide sold items", clear: "Clear all", all: "All",
       show: n => n === 1 ? "Show 1 item" : `Show ${n} items`, count: n => n === 1 ? "1 item" : `${n} items`,
       empty: "Nothing matches these filters. Try removing a few.", noItems: "The closet is empty for now. New pieces go up soon.",
-      category: "Type", size: "Size", condition: "Condition", style: "Style", length: "Length", season: "Season", store: "Store", pickup: "Pickup",
+      category: "Type", color: "Color", size: "Size", condition: "Condition", style: "Style", length: "Length", season: "Season", store: "Store", pickup: "Pickup",
       material: "Fabric", measurements: "Measurements (flat)", flaws: "Flaws", noFlaws: "No known flaws", notes: "More details", was: "Original price",
       sold: "SOLD OUT", wa: "Ask about this on WhatsApp", waMsg: (t, p, url) => `Hi! I'm interested in "${t}" (${p}) from your site: ${url}`,
       copy: "Copy link to this item", copied: "Link copied", footer: "Want to reserve something or ask about fit? Message on WhatsApp from the item.",
@@ -27,7 +27,7 @@
     }
   };
 
-  const FILTER_KEYS = ["category", "size", "condition", "style", "length", "season", "pickup"];
+  const FILTER_KEYS = ["category", "color", "size", "condition", "style", "length", "season", "pickup"];
   let lang = localStorage.getItem("shopLang") || "he";
   let items = [], settings = {}, firstRender = true;
   const state = { q: "", sort: "new", min: "", max: "", hideSold: false, sel: {} };
@@ -103,6 +103,7 @@
       vals.forEach(([v, text]) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "chip" + (state.sel[key].has(v) ? " on" : ""); b.textContent = text;
+        if (key === "color") { const dot = document.createElement("span"); dot.className = "swatch"; dot.style.background = O.color[v].hex; b.prepend(dot); }
         b.setAttribute("aria-pressed", state.sel[key].has(v));
         b.onclick = () => {
           state.sel[key].has(v) ? state.sel[key].delete(v) : state.sel[key].add(v);
@@ -182,6 +183,7 @@
     const rows = [
       ["size", asList(it.size).join(" / ")],
       ["condition", it.condition && label("condition", it.condition)],
+      ["color", asList(it.color).map(v => label("color", v)).join(", ")],
       ["store", it.store],
       ["material", it.material],
       ["category", asList(it.category).map(v => label("category", v)).join(", ")],
