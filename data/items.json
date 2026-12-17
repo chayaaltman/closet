@@ -8,8 +8,15 @@
       "S"
     ],
     "store": "Nordstrom",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
     "condition": "worn_few",
     "category": "dress",
+    "color": [
+      "navy"
+    ],
     "style": [
       "elegant",
       "evening"
