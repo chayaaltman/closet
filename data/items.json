@@ -310,5 +310,43 @@
       "images/mxre2vsc-qonv4z.jpg",
       "images/mxre2vsc-p8okt3.jpg"
     ]
+  },
+  {
+    "id": "mxre4v6c",
+    "title": "חצאית סגולה",
+    "titleEn": "Velvet purple skirt",
+    "price": 50,
+    "size": [
+      "S"
+    ],
+    "store": "Loft",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "worn_few",
+    "category": "skirt",
+    "color": [
+      "purple"
+    ],
+    "style": [
+      "casual",
+      "elegant",
+      "work"
+    ],
+    "length": "knee",
+    "season": [
+      "all_year"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T10:02:35.604Z",
+    "photos": [
+      "images/mxre4v6c-i4f7fm.jpg"
+    ]
   }
 ]
