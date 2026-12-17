@@ -115,5 +115,45 @@
     "photos": [
       "images/mxrdozdv-s0rdjm.jpg"
     ]
+  },
+  {
+    "id": "mxrdrck0",
+    "title": "חולצה לבנה חגיגית",
+    "titleEn": "White blouse",
+    "price": 40,
+    "size": [
+      "XS"
+    ],
+    "store": "Decjuba",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "like_new",
+    "category": "top",
+    "color": [
+      "white"
+    ],
+    "style": [
+      "elegant",
+      "evening",
+      "work",
+      "boho"
+    ],
+    "length": "",
+    "season": [
+      "winter",
+      "transition"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T09:52:04.944Z",
+    "photos": [
+      "images/mxrdrck0-q17dcr.jpg"
+    ]
   }
 ]
