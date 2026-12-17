@@ -193,5 +193,44 @@
     "photos": [
       "images/mxrdtq3b-horejn.jpg"
     ]
+  },
+  {
+    "id": "mxrdw5vd",
+    "title": "Green Velvet skirt",
+    "titleEn": "Green Velvet skirt",
+    "price": 50,
+    "size": [
+      "S"
+    ],
+    "store": "Loft",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "worn_few",
+    "category": "skirt",
+    "color": [
+      "green"
+    ],
+    "style": [
+      "elegant",
+      "work"
+    ],
+    "length": "knee",
+    "season": [
+      "all_year"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T09:55:49.562Z",
+    "photos": [
+      "images/mxrdw5vd-pfldzt.jpg",
+      "images/mxrdw5vd-g5qd7b.jpg",
+      "images/mxrdw5vd-w93e2k.jpg"
+    ]
   }
 ]
