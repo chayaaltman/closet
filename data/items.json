@@ -39,21 +39,32 @@
   },
   {
     "id": "mxrdmc2z",
-    "title": "J",
-    "titleEn": "J",
+    "title": "שמלה משובצת",
+    "titleEn": "Plad dress",
     "price": 50,
-    "size": [],
-    "store": "",
+    "size": [
+      "S/M"
+    ],
+    "store": "Yanga",
     "originalPrice": "",
     "material": "",
     "measurements": "",
     "flaws": "",
-    "condition": "",
-    "category": "",
-    "color": [],
-    "style": [],
+    "condition": "worn_few",
+    "category": "dress",
+    "color": [
+      "grey",
+      "print"
+    ],
+    "style": [
+      "elegant",
+      "evening"
+    ],
     "length": "",
-    "season": [],
+    "season": [
+      "winter",
+      "transition"
+    ],
     "pickup": [
       "tel_mond",
       "talbiya"
