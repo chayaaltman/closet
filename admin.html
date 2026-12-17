@@ -7,8 +7,8 @@
   <title>Closet admin</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Karantina:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261217e">
-  <link rel="stylesheet" href="css/admin.css?v=20261217e">
+  <link rel="stylesheet" href="css/style.css?v=20261217f">
+  <link rel="stylesheet" href="css/admin.css?v=20261217f">
 </head>
 <body>
   <!-- Login -->
@@ -64,7 +64,7 @@
 
   <!-- Item form -->
   <dialog id="itemForm" class="form-dialog">
-    <form id="form" method="dialog">
+    <form id="form" method="dialog" novalidate>
       <div class="form-head">
         <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
         <h2 id="formTitle">New item</h2>
@@ -88,11 +88,11 @@
         </ul>
       </details>
 
-      <label class="field">Name (Hebrew) <input name="title" dir="rtl" required placeholder="שמלת מידי פרחונית"></label>
+      <label class="field">Name (Hebrew) <input name="title" dir="rtl" placeholder="שמלת מידי פרחונית"></label>
       <label class="field">Name (English, optional) <input name="titleEn" dir="ltr" placeholder="Floral midi dress"></label>
       <div class="two">
-        <label class="field">Price (₪) <input name="price" type="number" inputmode="numeric" min="0" required></label>
-        <label class="field">Paid new (₪) <small>optional, shown crossed out</small> <input name="originalPrice" type="number" inputmode="numeric" min="0"></label>
+        <label class="field">Price (₪) <input name="price" type="text" inputmode="decimal" autocomplete="off" placeholder="50"></label>
+        <label class="field">Paid new (₪) <small>optional, shown crossed out</small> <input name="originalPrice" type="text" inputmode="decimal" autocomplete="off"></label>
         <label class="field">Size <input name="size" placeholder="M  or  38  or  S, M"></label>
       </div>
       <label class="field">Store <input name="store" list="storeList" placeholder="Zara, H&M, Castro..."></label>
@@ -112,6 +112,7 @@
       <label class="field">Notes <textarea name="notes" dir="auto" rows="3" placeholder="Fit, how it feels, why you're selling..."></textarea></label>
       <label class="check-row"><input name="sold" type="checkbox"> Sold</label>
 
+      <p id="formErr" class="form-err" role="alert" hidden></p>
       <div class="form-actions">
         <button type="button" class="btn ghost" data-close>Cancel</button>
         <button type="submit" class="btn" id="saveBtn">Save</button>
@@ -135,7 +136,7 @@
     </form>
   </dialog>
 
-  <script src="js/labels.js?v=20261217e"></script>
-  <script src="js/admin.js?v=20261217e"></script>
+  <script src="js/labels.js?v=20261217f"></script>
+  <script src="js/admin.js?v=20261217f"></script>
 </body>
 </html>

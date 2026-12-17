@@ -54,12 +54,16 @@
   const itemsFile = () => ({ path: "data/items.json", b64: textToB64(JSON.stringify(items, null, 2) + "\n") });
 
   const READ_ONLY_MSG = "Your GitHub key can read the shop but isn't allowed to save. On GitHub open Settings → Developer settings → Fine-grained tokens → your key → Edit, set Repository permissions → Contents to “Read and write”, and tap Update. Then sign in again.";
-  const why = e => /not accessible by personal access token|^403|^404/.test(e.message) ? READ_ONLY_MSG : e.message + ". Try again.";
+  const why = e => /not accessible by personal access token|^403|^404/.test(e.message) ? READ_ONLY_MSG
+    : /^401/.test(e.message) ? "Your sign-in on this device has expired. Tap Sign out, sign in with your password, and save again."
+    : /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? "No internet connection right now. Check your connection and tap Save again."
+    : e.message + ". Try again.";
 
   // ---------- status ----------
   let statusTimer;
   function status(msg, kind = "") {
     const s = $("#status"); s.hidden = false; s.className = "status " + kind; s.textContent = msg;
+    s.scrollIntoView({ block: "nearest", behavior: "smooth" });
     clearTimeout(statusTimer);
     if (kind === "ok") statusTimer = setTimeout(() => s.hidden = true, 8000);
   }
@@ -325,7 +329,7 @@
     f.store.value = it?.store || ""; f.notes.value = it?.notes || ""; f.sold.checked = !!it?.sold;
     f.originalPrice.value = it?.originalPrice ?? ""; f.material.value = it?.material || "";
     f.measurements.value = it?.measurements || ""; f.flaws.value = it?.flaws || "";
-    $("#photoWarn").hidden = true;
+    $("#photoWarn").hidden = true; formError(""); resetSaveButtons();
     ["condition", "category", "color", "style", "length", "season"].forEach(g => setChips(g, it?.[g]));
     setChips("pickup", it ? it.pickup : ["tel_mond", "talbiya"]);
     photos = (it?.photos || []).map(path => ({ path }));
@@ -334,19 +338,34 @@
   }
   $("#addBtn").onclick = () => openForm(null);
 
-  form.onsubmit = async e => {
-    e.preventDefault();
+  // show a problem inside the form, right above the Save bar, and point at the field
+  function formError(msg, field) {
+    const box = $("#formErr"); box.textContent = msg; box.hidden = !msg;
+    if (field) { field.scrollIntoView({ block: "center", behavior: "smooth" }); field.classList.add("bad"); setTimeout(() => field.focus({ preventScroll: true }), 300); }
+  }
+  form.addEventListener("input", e => e.target.classList && e.target.classList.remove("bad"));
+  const toNumber = v => { const n = Number(String(v).replace(/[₪\s]/g, "").replace(",", ".")); return String(v).trim() === "" ? NaN : n; };
+
+  form.onsubmit = e => { e.preventDefault(); saveItem().catch(err => { formError("Something went wrong: " + err.message + ". Nothing was saved. Try again."); resetSaveButtons(); }); };
+  function resetSaveButtons() { form.querySelectorAll("button[type=submit]").forEach(b => { b.disabled = false; b.textContent = "Save"; }); }
+  async function saveItem() {
     const f = form.elements;
+    formError("");
+    if (!f.title.value.trim() && !f.titleEn.value.trim()) return formError("Give the item a name (Hebrew or English).", f.title);
+    const price = toNumber(f.price.value);
+    if (!(price >= 0)) return formError("Add a price, numbers only (for example 50 or 49.90).", f.price);
+    const orig = f.originalPrice.value.trim() ? toNumber(f.originalPrice.value) : "";
+    if (orig !== "" && !(orig >= 0)) return formError("“Paid new” should be a number, or leave it empty.", f.originalPrice);
     if (!photos.length && !confirm("No photos yet. Save anyway?")) return;
     const id = editing?.id || Date.now().toString(36);
     const data = {
       id,
-      title: f.title.value.trim(),
+      title: f.title.value.trim() || f.titleEn.value.trim(),
       titleEn: f.titleEn.value.trim(),
-      price: Number(f.price.value),
+      price,
       size: f.size.value.split(",").map(s => s.trim()).filter(Boolean),
       store: f.store.value.trim(),
-      originalPrice: f.originalPrice.value ? Number(f.originalPrice.value) : "",
+      originalPrice: orig,
       material: f.material.value.trim(),
       measurements: f.measurements.value.trim(),
       flaws: f.flaws.value.trim(),
@@ -374,17 +393,24 @@
         files.push({ path, b64: await blobToB64(p.blob) });
         finalPhotos.push(path);
       }
-    } catch (err) { status("Couldn't read a photo: " + err.message, "bad"); setSaving(false); return; }
+    } catch (err) { setSaving(false); return formError("Couldn't read one of the photos (" + err.message + "). Remove it and add it again."); }
     data.photos = finalPhotos;
     const removed = (editing?.photos || []).filter(p => !finalPhotos.includes(p) && p.startsWith("images/"));
     const wasEditing = editing;
-    dlg.close();
-    await guarded(wasEditing ? "Saving changes" : "Adding to the shop", async () => {
+    // keep the form open until GitHub confirms, so nothing typed is lost if it fails
+    const backup = items.slice();
+    try {
       if (wasEditing) items[items.indexOf(wasEditing)] = data; else items.push(data);
       await commit(`${wasEditing ? "Update" : "Add"}: ${data.title}`, [...files, itemsFile()], removed);
-    });
+    } catch (err) {
+      items = backup; setSaving(false);
+      return formError("Didn't save. " + why(err));
+    }
     setSaving(false);
-  };
+    dlg.close();
+    renderList();
+    status(wasEditing ? "Changes saved ✓  The shop updates in about a minute." : "Added to the shop ✓  It shows up in about a minute.", "ok");
+  }
 
   // ---------- settings ----------
   const sdlg = $("#settingsForm"), sform = $("#sform");
