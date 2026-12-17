@@ -155,5 +155,43 @@
     "photos": [
       "images/mxrdrck0-q17dcr.jpg"
     ]
+  },
+  {
+    "id": "mxrdtq3b",
+    "title": "חולצה ירוקה כהה",
+    "titleEn": "Dark green shirt",
+    "price": 45,
+    "size": [
+      "S"
+    ],
+    "store": "Abrocrombie",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "worn_few",
+    "category": "top",
+    "color": [
+      "green"
+    ],
+    "style": [
+      "casual",
+      "work"
+    ],
+    "length": "",
+    "season": [
+      "transition",
+      "all_year"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T09:53:55.799Z",
+    "photos": [
+      "images/mxrdtq3b-horejn.jpg"
+    ]
   }
 ]
