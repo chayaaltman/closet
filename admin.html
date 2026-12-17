@@ -16,6 +16,7 @@
     <h1>Closet admin</h1>
     <p>Enter your password to edit the shop.</p>
     <input id="pwInput" class="text-in" type="password" placeholder="Password" autocomplete="current-password">
+    <label class="check-row"><input type="checkbox" class="show-pw" data-for="pwInput"> Show password</label>
     <label class="check-row"><input id="remember" type="checkbox" checked> Keep me signed in on this device</label>
     <button id="loginBtn" class="btn wide">Sign in</button>
     <p id="loginErr" class="err"></p>
@@ -38,6 +39,7 @@
     <p><strong>Step 2 — choose your password</strong> (at least 10 characters):</p>
     <input id="newPw" class="text-in" type="password" placeholder="New password" autocomplete="new-password">
     <input id="newPw2" class="text-in" type="password" placeholder="Type it again" autocomplete="new-password">
+    <label class="check-row"><input type="checkbox" class="show-pw" data-for="tokenInput newPw newPw2"> Show what I typed</label>
     <button id="setupBtn" class="btn wide">Save and sign in</button>
     <p id="setupErr" class="err"></p>
     <p class="small-link" id="backToLogin" hidden><a href="#">Back to sign in</a></p>

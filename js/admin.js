@@ -89,14 +89,26 @@
     return null;
   }
   async function checkToken(tok) {
-    const r = await fetch(API, { headers: { Authorization: `Bearer ${tok}`, Accept: "application/vnd.github+json" }, cache: "no-store" });
-    if (r.status === 401) throw new Error("That GitHub key didn't work. Check you copied all of it.");
-    if (!r.ok) throw new Error("That key can't see the closet repo. Make sure you picked " + `${OWNER}/${REPO}` + " under Repository access.");
-    const repo = await r.json();
-    if (!repo.permissions || !repo.permissions.push) throw new Error("That key can't edit the shop. Set Contents to “Read and write”.");
+    if (!/^(github_pat_|ghp_|gho_)/.test(tok))
+      throw new Error("That doesn't look like a GitHub key. It should start with “github_pat_”. Copy it again from GitHub (tap the copy icon next to it).");
+    const h = { Authorization: `Bearer ${tok}`, Accept: "application/vnd.github+json" };
+    let r;
+    try { r = await fetch(API, { headers: h, cache: "no-store" }); }
+    catch { throw new Error("Couldn't reach GitHub. Check your internet connection and try again."); }
+    if (r.status === 401) throw new Error("GitHub says this key isn't valid. It may have been copied only partly, or deleted/expired. Make a new one and copy it with the copy icon.");
+    if (!r.ok) throw new Error(`This key isn't allowed to see ${OWNER}/${REPO}. On GitHub, edit the key → Repository access → “Only select repositories” → pick ${REPO}.`);
+    // The repo info shows YOUR rights, not the key's. So try a real (harmless) write:
+    // an unreferenced blob doesn't change anything in the shop.
+    const w = await fetch(API + "/git/blobs", { method: "POST", headers: h, body: JSON.stringify({ content: "check", encoding: "utf-8" }) });
+    if (w.status === 403 || w.status === 404)
+      throw new Error("This key can only read, not save. On GitHub, edit the key → Repository permissions → Contents → “Read and write”, then tap Update and try again (the same key keeps working).");
+    if (!w.ok) throw new Error("GitHub refused a test save (" + w.status + "). Try again in a minute.");
   }
   const show = id => ["login", "setup", "app"].forEach(s => $("#" + s).hidden = s !== id);
   let lock = null;
+
+  document.querySelectorAll(".show-pw").forEach(cb => cb.onchange = () =>
+    cb.dataset.for.split(" ").forEach(id => $("#" + id).type = cb.checked ? "text" : "password"));
 
   // ---------- sign in ----------
   $("#repoName").textContent = `${OWNER}/${REPO}`;
@@ -140,7 +152,7 @@
   $("#backToLogin").onclick = e => { e.preventDefault(); show("login"); };
 
   $("#setupBtn").onclick = async () => {
-    const tok = $("#tokenInput").value.trim(), pw = $("#newPw").value, pw2 = $("#newPw2").value, err = $("#setupErr");
+    const tok = $("#tokenInput").value.replace(/\s+/g, ""), pw = $("#newPw").value, pw2 = $("#newPw2").value, err = $("#setupErr");
     err.textContent = "";
     if (!tok) return err.textContent = "Paste the GitHub key first.";
     if (pw.length < 10) return err.textContent = "Choose a password with at least 10 characters.";
