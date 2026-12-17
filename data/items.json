@@ -232,5 +232,41 @@
       "images/mxrdw5vd-pfldzt.jpg",
       "images/mxrdw5vd-g5qd7b.jpg"
     ]
+  },
+  {
+    "id": "mxre0q9z",
+    "title": "חצאית אלגנטית",
+    "titleEn": "Black elegant skirt",
+    "price": 50,
+    "size": [
+      "S"
+    ],
+    "store": "Loft",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "good",
+    "category": "skirt",
+    "color": [
+      "black"
+    ],
+    "style": [
+      "elegant",
+      "evening",
+      "work"
+    ],
+    "length": "knee",
+    "season": [],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T09:59:22.631Z",
+    "photos": [
+      "images/mxre0q9z-v1cjp6.jpg"
+    ]
   }
 ]
