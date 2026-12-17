@@ -4,30 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Closet</title>
-  <meta name="description" content="Barely-worn clothes for sale — message on WhatsApp">
-  <meta property="og:title" content="The Closet — clothes for sale">
-  <meta property="og:description" content="Barely-worn clothes, great prices. Pickup in Tel Mond or Talbiya, Jerusalem.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👗</text></svg>">
+  <meta name="description" content="בגדים שכמעט לא נלבשו, במחירים שאני קובעת. איסוף מתל מונד או מטלביה, ירושלים.">
+  <meta name="theme-color" content="#ECEDEF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Closet — בגדים למכירה">
+  <meta property="og:description" content="בגדים שכמעט לא נלבשו. איסוף מתל מונד או מטלביה, ירושלים. שאלות בוואטסאפ.">
+  <meta property="og:image" content="https://chayaaltman.github.io/closet/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M30 8h40l22 20v64H8V28z' fill='%23CFAE7E'/><circle cx='50' cy='26' r='7' fill='%23ECEDEF'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Karantina:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="hero">
-    <button id="langBtn" class="lang-btn" type="button">English</button>
-    <h1 id="shopName">The Closet</h1>
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1 id="shopName" class="shop-name">The Closet</h1>
+      <button id="langBtn" class="lang-btn" type="button">English</button>
+    </div>
     <p id="tagline" class="tagline"></p>
-    <p class="pickup-line">📍 <span data-t="pickupFrom"></span> <strong data-t="pickupPlaces"></strong></p>
+    <p class="pickup"><span data-t="pickupFrom"></span> <strong data-t="pickupPlaces"></strong></p>
   </header>
 
-  <div class="toolbar">
-    <input id="search" type="search" data-tp="search" autocomplete="off">
-    <button id="filterBtn" class="filter-btn" type="button">
-      <span data-t="filters"></span> <span id="filterCount" class="badge" hidden></span>
-    </button>
-    <select id="sort" aria-label="Sort">
-      <option value="new" data-t="sortNew"></option>
-      <option value="priceAsc" data-t="sortPriceAsc"></option>
-      <option value="priceDesc" data-t="sortPriceDesc"></option>
-    </select>
+  <div class="controls">
+    <nav id="quickTypes" class="quick-types" aria-label="Type"></nav>
+    <div class="toolbar">
+      <input id="search" type="search" data-tp="search" autocomplete="off">
+      <button id="filterBtn" class="filter-btn" type="button">
+        <span data-t="filters"></span><span id="filterCount" class="badge" hidden></span>
+      </button>
+      <select id="sort" aria-label="Sort">
+        <option value="new" data-t="sortNew"></option>
+        <option value="priceAsc" data-t="sortPriceAsc"></option>
+        <option value="priceDesc" data-t="sortPriceDesc"></option>
+      </select>
+    </div>
   </div>
 
   <aside id="filters" class="filters" hidden>

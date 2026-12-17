@@ -11,7 +11,7 @@ Buyers don't need to sign in and can't change anything. They browse, filter by t
 
 1. Open the admin page on your phone or computer.
 2. Sign in with your password. The very first time, the page walks you through a one-time setup: make a GitHub key (fine-grained token, this repository only, **Contents: Read and write**) and choose a password. The key is stored encrypted with that password in `data/admin-lock.json`. Change the password under **Settings**.
-3. Tap **Add an item**, add photos (they're shrunk automatically), fill in the details and save.
+3. Tap **Add an item** and add photos in this order: front (the cover), back, label, then any flaws. Open "Tips for photos that sell" for how to shoot them. The page warns you if a photo is small or dark. Fill in the details and save. Fabric, flat measurements, flaws and the price you paid new are optional, and they show on the item page.
 4. The shop updates about a minute later.
 
 Use **Mark sold** when something sells. It stays in the shop with a red "SOLD OUT" stamp, moved to the end of the list, and the WhatsApp button is removed from it. Use **Delete** to remove it completely.

@@ -276,14 +276,24 @@
     });
   }
   // Shrink photos on the device before upload: faster for buyers, small repo.
-  function shrink(file, max = 1400) {
+  function shrink(file, max = 1600) {
     return new Promise((res, rej) => {
       const img = new Image(), url = URL.createObjectURL(file);
       img.onload = () => {
         const s = Math.min(1, max / Math.max(img.width, img.height));
         const c = document.createElement("canvas");
         c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        // quick quality check: small source, or very dark overall
+        const notes = [];
+        if (Math.max(img.width, img.height) < 900) notes.push("is small, so details may look blurry");
+        const probe = document.createElement("canvas"); probe.width = probe.height = 32;
+        probe.getContext("2d").drawImage(c, 0, 0, 32, 32);
+        const px = probe.getContext("2d").getImageData(0, 0, 32, 32).data;
+        let sum = 0; for (let i = 0; i < px.length; i += 4) sum += .2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2];
+        if (sum / (px.length / 4) < 70) notes.push("looks dark; daylight near a window shows the true colour");
+        file._notes = notes;
         URL.revokeObjectURL(url);
         c.toBlob(b => b ? res(b) : rej(new Error("Couldn't read photo")), "image/jpeg", 0.82);
       };
@@ -293,7 +303,10 @@
   }
   $("#photoInput").onchange = async e => {
     for (const f of e.target.files) {
-      try { const blob = await shrink(f); photos.push({ blob, url: URL.createObjectURL(blob) }); renderPhotos(); }
+      try {
+        const blob = await shrink(f); photos.push({ blob, url: URL.createObjectURL(blob) }); renderPhotos();
+        if (f._notes && f._notes.length) { const w = $("#photoWarn"); w.hidden = false; w.textContent = `Photo ${photos.length} ${f._notes.join(" and ")}. You can keep it, or retake it.`; }
+      }
       catch (err) { alert(err.message); }
     }
     e.target.value = "";
@@ -309,6 +322,9 @@
     f.title.value = it?.title || ""; f.titleEn.value = it?.titleEn || "";
     f.price.value = it?.price ?? ""; f.size.value = asList(it?.size).join(", ");
     f.store.value = it?.store || ""; f.notes.value = it?.notes || ""; f.sold.checked = !!it?.sold;
+    f.originalPrice.value = it?.originalPrice ?? ""; f.material.value = it?.material || "";
+    f.measurements.value = it?.measurements || ""; f.flaws.value = it?.flaws || "";
+    $("#photoWarn").hidden = true;
     ["condition", "category", "style", "length", "season"].forEach(g => setChips(g, it?.[g]));
     setChips("pickup", it ? it.pickup : ["tel_mond", "talbiya"]);
     photos = (it?.photos || []).map(path => ({ path }));
@@ -329,6 +345,10 @@
       price: Number(f.price.value),
       size: f.size.value.split(",").map(s => s.trim()).filter(Boolean),
       store: f.store.value.trim(),
+      originalPrice: f.originalPrice.value ? Number(f.originalPrice.value) : "",
+      material: f.material.value.trim(),
+      measurements: f.measurements.value.trim(),
+      flaws: f.flaws.value.trim(),
       condition: getChips("condition")[0] || "",
       category: getChips("category")[0] || "",
       style: getChips("style"),

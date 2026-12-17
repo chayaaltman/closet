@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Closet admin</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Karantina:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -69,18 +70,35 @@
         <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
       </div>
 
-      <label class="field">Photos <small>(first photo is the cover — tap ★ to make one the cover)</small></label>
+      <label class="field">Photos <small>Add them in this order: front (the cover), back, label, then any flaws. Tap ★ to make a photo the cover.</small></label>
       <div id="photoBox" class="photo-box"></div>
       <label class="btn ghost file-btn">📷 Add photos<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+      <p id="photoWarn" class="photo-warn" hidden></p>
+      <details class="tips">
+        <summary>Tips for photos that sell</summary>
+        <ul>
+          <li><b>Plain surface, lots of space.</b> Lay it flat on a bed sheet or floor in one solid colour that contrasts with the item. Leave space around every edge, so no sleeve or hem is cut off.</li>
+          <li><b>Daylight, no flash.</b> Near a window, not in direct sun. Turn off yellow room lights so the colour looks true.</li>
+          <li><b>Straight from above.</b> Hold the phone flat over the middle of the item. Don't use the wide (0.5×) lens; it stretches clothes.</li>
+          <li><b>Sharp.</b> Tap on the fabric to focus and hold still. Check the photo before moving on.</li>
+          <li><b>The label.</b> A close photo where the brand and size can be read.</li>
+          <li><b>Be honest about flaws.</b> Photograph any mark, pull or fading up close. Buyers trust you more, and there are fewer arguments at pickup.</li>
+          <li><b>Want studio-white backgrounds?</b> Put the photos in a folder on your computer and ask Claude to make studio photos of them. It keeps the real item and only replaces the background.</li>
+        </ul>
+      </details>
 
       <label class="field">Name (Hebrew) <input name="title" dir="rtl" required placeholder="שמלת מידי פרחונית"></label>
       <label class="field">Name (English, optional) <input name="titleEn" dir="ltr" placeholder="Floral midi dress"></label>
       <div class="two">
         <label class="field">Price (₪) <input name="price" type="number" inputmode="numeric" min="0" required></label>
+        <label class="field">Paid new (₪) <small>optional, shown crossed out</small> <input name="originalPrice" type="number" inputmode="numeric" min="0"></label>
         <label class="field">Size <input name="size" placeholder="M  or  38  or  S, M"></label>
       </div>
       <label class="field">Store <input name="store" list="storeList" placeholder="Zara, H&M, Castro..."></label>
       <datalist id="storeList"></datalist>
+      <label class="field">Fabric <small>optional, from the label</small> <input name="material" dir="auto" placeholder="100% cotton / כותנה"></label>
+      <label class="field">Measurements <small>optional, lying flat, in cm</small> <input name="measurements" dir="auto" placeholder="Armpit to armpit 48, length 112"></label>
+      <label class="field">Flaws <small>leave empty if there are none</small> <input name="flaws" dir="auto" placeholder="Small mark on the left sleeve (see last photo)"></label>
 
       <fieldset><legend>Condition</legend><div class="chips" data-group="condition" data-single></div></fieldset>
       <fieldset><legend>Type</legend><div class="chips" data-group="category" data-single></div></fieldset>
@@ -89,7 +107,7 @@
       <fieldset><legend>Season <small>(pick any)</small></legend><div class="chips" data-group="season"></div></fieldset>
       <fieldset><legend>Pickup from</legend><div class="chips" data-group="pickup"></div></fieldset>
 
-      <label class="field">Notes <textarea name="notes" dir="auto" rows="3" placeholder="Measurements, fabric, why you're selling..."></textarea></label>
+      <label class="field">Notes <textarea name="notes" dir="auto" rows="3" placeholder="Fit, how it feels, why you're selling..."></textarea></label>
       <label class="check-row"><input name="sold" type="checkbox"> Sold</label>
 
       <div class="form-actions">
