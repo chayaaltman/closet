@@ -36,5 +36,34 @@
     "photos": [
       "images/mxrccxmi-4i0kt7.jpg"
     ]
+  },
+  {
+    "id": "mxrdmc2z",
+    "title": "J",
+    "titleEn": "J",
+    "price": 50,
+    "size": [],
+    "store": "",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "",
+    "category": "",
+    "color": [],
+    "style": [],
+    "length": "",
+    "season": [],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T09:48:11.052Z",
+    "photos": [
+      "images/mxrdmc2z-iwomq7.jpg",
+      "images/mxrdmc2z-jfyyo2.jpg"
+    ]
   }
 ]
