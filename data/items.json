@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "id": "mxrccxmi",
+    "title": "שמלה כחולה",
+    "titleEn": "Blue bubble sleeve dress",
+    "price": 50,
+    "size": [
+      "S"
+    ],
+    "store": "Nordstrom",
+    "condition": "worn_few",
+    "category": "dress",
+    "style": [
+      "elegant",
+      "evening"
+    ],
+    "length": "knee",
+    "season": [
+      "winter",
+      "transition"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T09:12:52.794Z",
+    "photos": [
+      "images/mxrccxmi-4i0kt7.jpg"
+    ]
+  }
+]
