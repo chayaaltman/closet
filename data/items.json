@@ -393,7 +393,9 @@
     "title": "שמחה אדומה",
     "titleEn": "The red dress",
     "price": 75,
-    "size": [],
+    "size": [
+      "S"
+    ],
     "store": "Macys",
     "originalPrice": "",
     "material": "",
