@@ -76,5 +76,44 @@
       "images/mxrdmc2z-iwomq7.jpg",
       "images/mxrdmc2z-jfyyo2.jpg"
     ]
+  },
+  {
+    "id": "mxrdozdv",
+    "title": "שמלה שחורה עם חגורה",
+    "titleEn": "Black dress with belt",
+    "price": 50,
+    "size": [
+      "S"
+    ],
+    "store": "Loft",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "like_new",
+    "category": "dress",
+    "color": [
+      "black"
+    ],
+    "style": [
+      "elegant",
+      "evening",
+      "work"
+    ],
+    "length": "knee",
+    "season": [
+      "winter",
+      "transition"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T09:50:14.563Z",
+    "photos": [
+      "images/mxrdozdv-s0rdjm.jpg"
+    ]
   }
 ]
