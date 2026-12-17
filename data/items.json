@@ -387,5 +387,42 @@
       "images/mxre8nil-nlx2yt.jpg",
       "images/mxre8nil-0a7z6u.jpg"
     ]
+  },
+  {
+    "id": "mxrebiyz",
+    "title": "שמחה אדומה",
+    "titleEn": "The red dress",
+    "price": 75,
+    "size": [],
+    "store": "Macys",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "like_new",
+    "category": "dress",
+    "color": [
+      "red"
+    ],
+    "style": [
+      "elegant",
+      "evening"
+    ],
+    "length": "knee",
+    "season": [
+      "all_year"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-17T10:07:46.379Z",
+    "photos": [
+      "images/mxrebiyz-e7ogb9.jpg",
+      "images/mxrebiyz-ph2p0q.jpg",
+      "images/mxrebiyz-f2q7vv.jpg"
+    ]
   }
 ]
