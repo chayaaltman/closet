@@ -113,9 +113,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 6px 16px 30px; }
 .empty { text-align: center; color: var(--ink-2); padding: 50px 10px; }
 
 /* ---------- item dialog ---------- */
-.item-dialog { border: 0; border-radius: 12px; padding: 0; width: min(560px, 96vw); max-height: 94vh; background: var(--room); color: var(--ink); overflow: auto; }
+.item-dialog { border: 0; border-radius: 12px; padding: 0; width: min(560px, 96vw); max-height: 94vh; max-height: 94dvh; background: var(--room); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
 .item-dialog::backdrop { background: rgba(54, 63, 84, .55); }
-.close-dialog { position: absolute; top: 8px; inset-inline-end: 8px; z-index: 3; background: rgba(255,255,255,.95); border-radius: 99px; }
+/* stays pinned to the top corner while the item scrolls */
+.close-dialog { position: sticky; top: 10px; z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 10px 10px -54px; margin-inline-start: auto; background: rgba(255,255,255,.96); color: var(--ink); border-radius: 99px; box-shadow: 0 1px 4px rgba(54,63,84,.25); }
 .gallery-wrap { position: relative; background: var(--studio); }
 .gallery, .dots { direction: ltr; }
 .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -135,7 +136,12 @@ main { max-width: 1100px; margin: 0 auto; padding: 6px 16px 30px; }
 .block { margin: 0 0 14px; }
 .block h3 { font-size: 15px; margin: 0 0 2px; }
 .block p { margin: 0; white-space: pre-wrap; }
-.dialog-actions { position: sticky; bottom: 0; padding: 12px 18px 16px; background: var(--room); border-top: 1px solid var(--rule); }
+.dialog-actions { position: sticky; bottom: 0; z-index: 4; padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); background: var(--room); border-top: 1px solid var(--rule); }
+/* phones: the item fills the visible screen, so close and WhatsApp are never under the browser bars */
+@media (max-width: 639px) {
+  .item-dialog { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .close-dialog { top: calc(10px + env(safe-area-inset-top)); }
+}
 .pickup-note { font-size: 14px; color: var(--ink-2); margin: 8px 0 0; text-align: center; }
 .share-row { display: flex; justify-content: center; margin-top: 6px; }
 .share-row button { background: none; border: 0; color: var(--ink-2); text-decoration: underline; cursor: pointer; font-size: 14px; }
