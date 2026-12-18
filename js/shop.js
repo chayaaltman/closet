@@ -1,3 +1,18 @@
+// If the phone opened an old saved copy of the shop, load the newest one.
+(function freshCopy() {
+  const mine = (document.querySelector('script[src*="shop.js"]')?.src.match(/v=([\w]+)/) || [])[1];
+  if (!mine || sessionStorage.getItem("closetFresh") === mine) return;
+  fetch(location.pathname + "?nocache=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.text() : "")
+    .then(html => {
+      const live = (html.match(/shop\.js\?v=([\w]+)/) || [])[1];
+      if (live && live !== mine && sessionStorage.getItem("closetFresh") !== live) {
+        sessionStorage.setItem("closetFresh", live);
+        location.replace(location.pathname + "?v=" + live + location.hash);
+      }
+    }).catch(() => {});
+})();
+
 (function () {
   const O = window.OPTIONS;
   const T = {
@@ -207,11 +222,11 @@
         ${photos.length > 1 ? `<div class="dots">${photos.map((_, i) => `<span class="${i ? "" : "on"}"></span>`).join("")}</div>` : ""}` : ""}
       <div class="item-info">
         <div class="item-head"><h2 dir="auto">${esc(title(it))}</h2>${hangTag(it, false)}</div>
+        <div class="item-actions">${action}
+          <div class="share-row"><button type="button" id="copyLink">${esc(t("copy"))}</button></div>
+        </div>
         <dl class="details">${rows.map(([k, v]) => `<dt>${esc(t(k))}</dt><dd><bdi>${esc(v)}</bdi></dd>`).join("")}</dl>
         ${blocks.map(([k, v]) => `<div class="block"><h3>${esc(t(k))}</h3><p dir="auto">${esc(v)}</p></div>`).join("")}
-      </div>
-      <div class="dialog-actions">${action}
-        <div class="share-row"><button type="button" id="copyLink">${esc(t("copy"))}</button></div>
       </div>`;
     const gal = dlg.querySelector(".gallery"), dots = dlg.querySelectorAll(".dots span");
     if (gal && dots.length) gal.addEventListener("scroll", () => {
@@ -221,11 +236,19 @@
     $("#copyLink").onclick = async e => {
       try { await navigator.clipboard.writeText(itemUrl(it)); e.target.textContent = t("copied"); } catch { prompt("", itemUrl(it)); }
     };
-    history.replaceState(null, "", "#item=" + encodeURIComponent(it.id));
+    const hash = "#item=" + encodeURIComponent(it.id);
+    // only add a history step when opened from the shop, so a shared link never "backs" out of the site
+    if (location.hash !== hash) history.pushState({ item: 1 }, "", hash);
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
   }
-  dlg.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+  // phone back button / swipe back closes the item instead of leaving the shop
+  dlg.addEventListener("close", () => {
+    if (!location.hash.includes("item=")) return;
+    if (history.state && history.state.item) history.back();
+    else history.replaceState(null, "", location.pathname + location.search);
+  });
+  window.addEventListener("popstate", () => { if (dlg.open && !location.hash.includes("item=")) dlg.close(); });
   dlg.querySelector(".close-dialog").onclick = () => dlg.close();
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   function openFromHash() {
