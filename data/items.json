@@ -427,5 +427,40 @@
       "images/mxrebiyz-f2q7vv.jpg",
       "images/mxrebiyz-1xrer2.jpg"
     ]
+  },
+  {
+    "id": "mxsqrqd9",
+    "title": "השמלה השחורה",
+    "titleEn": "Black classy dress",
+    "price": 65,
+    "size": [
+      "S"
+    ],
+    "store": "",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "like_new",
+    "category": "dress",
+    "color": [
+      "black"
+    ],
+    "style": [
+      "elegant",
+      "evening"
+    ],
+    "length": "knee",
+    "season": [],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-18T08:44:04.029Z",
+    "photos": [
+      "images/mxsqrqd9-rj9ay8.jpg"
+    ]
   }
 ]
