@@ -462,5 +462,42 @@
     "photos": [
       "images/mxsqrqd9-rj9ay8.jpg"
     ]
+  },
+  {
+    "id": "mxwzb8np",
+    "title": "Ruffle maxi skirt",
+    "titleEn": "Ruffle maxi skirt",
+    "price": 50,
+    "size": [
+      "XS/S"
+    ],
+    "store": "industry",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "good",
+    "category": "skirt",
+    "color": [
+      "print"
+    ],
+    "style": [
+      "casual",
+      "elegant"
+    ],
+    "length": "maxi",
+    "season": [
+      "all_year"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-21T07:54:15.829Z",
+    "photos": [
+      "images/mxwzb8np-vjgm72.jpg"
+    ]
   }
 ]
