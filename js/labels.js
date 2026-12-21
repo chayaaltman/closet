@@ -4,6 +4,7 @@ window.OPTIONS = {
   category: {
     dress:   { he: "שמלה",      en: "Dress" },
     skirt:   { he: "חצאית",     en: "Skirt" },
+    pants:   { he: "מכנסיים",   en: "Pants" },
     top:     { he: "חולצה",     en: "Top" },
     sweater: { he: "סוודר",     en: "Sweater" },
     jacket:  { he: "ז'קט / מעיל", en: "Jacket / Coat" },
