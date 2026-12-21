@@ -612,5 +612,42 @@
     "photos": [
       "images/mxwzhq71-cchayq.jpg"
     ]
+  },
+  {
+    "id": "mxwzj25m",
+    "title": "מכנס דגמח",
+    "titleEn": "",
+    "price": 40,
+    "size": [
+      "XS"
+    ],
+    "store": "Old navy",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "good",
+    "category": "other",
+    "color": [
+      "cream"
+    ],
+    "style": [
+      "casual",
+      "basic"
+    ],
+    "length": "",
+    "season": [
+      "all_year"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-21T08:00:20.650Z",
+    "photos": [
+      "images/mxwzj25m-qoqlia.jpg"
+    ]
   }
 ]
