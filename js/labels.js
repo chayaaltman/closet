@@ -15,8 +15,8 @@ window.OPTIONS = {
   condition: {
     new_with_tag: { he: "חדש עם טיקט",   en: "New with tag" },
     like_new:     { he: "כמו חדש",       en: "Like new" },
-    worn_few:     { he: "נלבש כמה פעמים", en: "Worn a few times" },
-    good:         { he: "מצב טוב מאוד",  en: "Very good condition" }
+    good:         { he: "מצב טוב מאוד",  en: "Very good condition" },
+    worn_few:     { he: "מצב טוב",       en: "Good condition" }
   },
   style: {
     casual:   { he: "יומיומי",   en: "Casual" },
