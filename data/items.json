@@ -538,5 +538,42 @@
       "images/mxwze2xc-g1k4ry.jpg",
       "images/mxwze2xc-923j12.jpg"
     ]
+  },
+  {
+    "id": "mxwzft46",
+    "title": "Skinny jeans",
+    "titleEn": "Skinny jeans",
+    "price": 30,
+    "size": [
+      "36"
+    ],
+    "store": "Pull & Bear",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "good",
+    "category": "other",
+    "color": [
+      "denim"
+    ],
+    "style": [
+      "casual",
+      "basic"
+    ],
+    "length": "na",
+    "season": [
+      "all_year"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-21T07:57:48.966Z",
+    "photos": [
+      "images/mxwzft46-2vwiaa.jpg"
+    ]
   }
 ]
