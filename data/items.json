@@ -499,5 +499,44 @@
     "photos": [
       "images/mxwzb8np-vjgm72.jpg"
     ]
+  },
+  {
+    "id": "mxwze2xc",
+    "title": "שמלה שחורה פרחונית",
+    "titleEn": "Black with flowers dress",
+    "price": 50,
+    "size": [
+      "S"
+    ],
+    "store": "Loft",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "like_new",
+    "category": "dress",
+    "color": [
+      "black",
+      "print"
+    ],
+    "style": [
+      "elegant",
+      "evening"
+    ],
+    "length": "knee",
+    "season": [
+      "transition"
+    ],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-21T07:56:28.368Z",
+    "photos": [
+      "images/mxwze2xc-g1k4ry.jpg",
+      "images/mxwze2xc-923j12.jpg"
+    ]
   }
 ]
