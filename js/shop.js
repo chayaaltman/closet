@@ -78,6 +78,8 @@
     const code = String(settings.goatcounter || "").trim().toLowerCase()
       .replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").replace(/[^a-z0-9-]/g, "");
     if (!code || document.querySelector("script[data-goatcounter]")) return;
+    // count the page without "?v=..." version tags, so all visits land on one entry
+    window.goatcounter = Object.assign(window.goatcounter || {}, { path: () => location.pathname });
     const sc = document.createElement("script");
     sc.async = true;
     sc.src = "https://gc.zgo.at/count.js";
