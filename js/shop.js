@@ -25,6 +25,8 @@
       category: "סוג", color: "צבע", size: "מידה", condition: "מצב", style: "סגנון", length: "אורך", season: "עונה", store: "חנות", pickup: "איסוף",
       material: "בד", measurements: "מידות (שטוח)", flaws: "פגמים", noFlaws: "אין פגמים ידועים", notes: "עוד פרטים", was: "מחיר מקורי",
       sold: "נמכר", wa: "שאלה על הפריט בוואטסאפ", waMsg: (t, p, url) => `היי! אני מתעניינת ב"${t}" (${p}) שראיתי באתר: ${url}`,
+      share: "שליחה לחברה בוואטסאפ",
+      shareMsg: (t, p, sz, url) => `תראי מה מצאתי: "${t}", ${p}${sz ? `, מידה ${sz}` : ""} 👗\n${url}`,
       copy: "העתק קישור לפריט", copied: "הקישור הועתק", footer: "רוצה לשריין פריט או לשאול על מידה? שלחי הודעה בוואטסאפ מתוך הפריט.",
       noWa: "מספר הוואטסאפ עוד לא הוגדר", lang: "English", soldNote: "הפריט הזה כבר נמכר."
     },
@@ -37,6 +39,8 @@
       category: "Type", color: "Color", size: "Size", condition: "Condition", style: "Style", length: "Length", season: "Season", store: "Store", pickup: "Pickup",
       material: "Fabric", measurements: "Measurements (flat)", flaws: "Flaws", noFlaws: "No known flaws", notes: "More details", was: "Original price",
       sold: "SOLD OUT", wa: "Ask about this on WhatsApp", waMsg: (t, p, url) => `Hi! I'm interested in "${t}" (${p}) from your site: ${url}`,
+      share: "Send to a friend on WhatsApp",
+      shareMsg: (t, p, sz, url) => `Look what I found: "${t}", ${p}${sz ? `, size ${sz}` : ""} 👗\n${url}`,
       copy: "Copy link to this item", copied: "Link copied", footer: "Want to reserve something or ask about fit? Message on WhatsApp from the item.",
       noWa: "WhatsApp number not set yet", lang: "עברית", soldNote: "This piece has sold."
     }
@@ -248,6 +252,7 @@
       <div class="item-info">
         <div class="item-head"><h2 dir="auto">${esc(title(it))}</h2>${hangTag(it, false)}</div>
         <div class="item-actions">${action}
+          ${it.sold ? "" : `<a class="btn ghost share-wa" href="https://wa.me/?text=${encodeURIComponent(t("shareMsg")(title(it), money(it.price), asList(it.size).join(" / "), itemUrl(it)))}" target="_blank" rel="noopener">${esc(t("share"))}</a>`}
           <div class="share-row"><button type="button" id="copyLink">${esc(t("copy"))}</button></div>
         </div>
         <dl class="details">${rows.map(([k, v]) => `<dt>${esc(t(k))}</dt><dd><bdi>${esc(v)}</bdi></dd>`).join("")}</dl>
