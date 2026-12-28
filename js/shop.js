@@ -65,8 +65,30 @@
       fetch("data/items.json" + bust).then(r => r.json()).catch(() => [])
     ]);
     settings = s; items = i;
+    startCounter();
     applyLang();
     openFromHash();
+  }
+
+  // ---------- visitor counter (GoatCounter: no cookies, no personal data) ----------
+  // Turned on by the GoatCounter code in admin Settings. Counts shop visits,
+  // and each opened item as its own page ("/item/<id>").
+  let countQueue = [];
+  function startCounter() {
+    const code = String(settings.goatcounter || "").trim().toLowerCase()
+      .replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").replace(/[^a-z0-9-]/g, "");
+    if (!code || document.querySelector("script[data-goatcounter]")) return;
+    const sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    sc.onload = () => { countQueue.forEach(f => f()); countQueue = []; };
+    document.head.appendChild(sc);
+  }
+  function countItem(it) {
+    const go = () => window.goatcounter && window.goatcounter.count &&
+      window.goatcounter.count({ path: "/item/" + it.id, title: (it.titleEn || it.title || it.id), event: false });
+    if (window.goatcounter && window.goatcounter.count) go(); else countQueue.push(go);
   }
 
   // ---------- language ----------
@@ -194,6 +216,7 @@
   const dlg = $("#itemDialog");
   const itemUrl = it => location.origin + location.pathname + "#item=" + encodeURIComponent(it.id);
   function openItem(it) {
+    if (!dlg.open || location.hash !== "#item=" + encodeURIComponent(it.id)) countItem(it);
     const photos = it.photos || [];
     const rows = [
       ["size", asList(it.size).join(" / ")],

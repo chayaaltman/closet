@@ -415,13 +415,13 @@
   // ---------- settings ----------
   const sdlg = $("#settingsForm"), sform = $("#sform");
   $("#settingsBtn").onclick = () => {
-    ["shopName", "taglineHe", "tagline", "whatsapp"].forEach(k => sform.elements[k].value = settings[k] || "");
+    ["shopName", "taglineHe", "tagline", "whatsapp", "goatcounter"].forEach(k => sform.elements[k].value = settings[k] || "");
     sdlg.showModal();
   };
   sform.onsubmit = async e => {
     e.preventDefault();
     const next = { ...settings };
-    ["shopName", "taglineHe", "tagline", "whatsapp"].forEach(k => next[k] = sform.elements[k].value.trim());
+    ["shopName", "taglineHe", "tagline", "whatsapp", "goatcounter"].forEach(k => next[k] = sform.elements[k].value.trim());
     const pw = sform.elements.newPassword.value;
     if (pw && pw.length < 10) return alert("The new password needs at least 10 characters.");
     sdlg.close();
