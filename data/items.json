@@ -653,5 +653,33 @@
     "photos": [
       "images/mxwzj25m-qoqlia.jpg"
     ]
+  },
+  {
+    "id": "my8rw3gc",
+    "title": "White cardigan",
+    "titleEn": "White cardigan",
+    "price": 25,
+    "size": [],
+    "store": "",
+    "originalPrice": "",
+    "material": "",
+    "measurements": "",
+    "flaws": "",
+    "condition": "",
+    "category": "",
+    "color": [],
+    "style": [],
+    "length": "",
+    "season": [],
+    "pickup": [
+      "tel_mond",
+      "talbiya"
+    ],
+    "notes": "",
+    "sold": false,
+    "created": "2026-12-29T13:59:46.045Z",
+    "photos": [
+      "images/my8rw3gc-65zq5y.jpg"
+    ]
   }
 ]
